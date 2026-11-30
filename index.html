@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithin Kumar | Full Stack & AI Developer</title>
+  <meta name="description" content="Portfolio of Badduluri Nithin Kumar — Fullstack Java Developer, AI Developer and MERN Stack Developer. Projects, internships, certifications and publications." />
+  <meta name="theme-color" content="#05060f" />
+  <meta property="og:title" content="Badduluri Nithin Kumar — Full Stack & AI Developer" />
+  <meta property="og:description" content="Transforming ideas into scalable web applications and intelligent AI solutions." />
+  <meta property="og:image" content="assets/img/profile.jpeg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305060f'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-panel top"></div>
+    <div class="loader-panel bottom"></div>
+    <div class="loader-glow" id="loaderGlow"></div>
+    <div class="loader-inner">
+      <div class="loader-photo">
+        <img src="assets/img/profile.webp" alt="" />
+        <span class="loader-scan"></span>
+      </div>
+      <h1 class="loader-title">Hi, Welcome!</h1>
+      <p class="loader-name">I'm Badduluri Nithin Kumar.</p>
+      <p class="loader-sub">Step into my creative space.</p>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <div class="loader-count mono"><span id="loaderCount">000</span> / 100</div>
+    </div>
+  </div>
+
+  <!-- ============ BACKDROP ============ -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="brand" data-magnetic aria-label="Home">
+      <span class="brand-mark">N</span><span class="brand-text">Nithin<span class="grad-text">.dev</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Credentials</a>
+      <a href="#achievements">Honors</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
+    </nav>
+    <a href="assets/docs/resume.pdf" class="btn btn-ghost btn-sm nav-cta" download="Nithin_Resume.pdf" data-magnetic>Resume <i data-icon="download"></i></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav>
+      <a href="#about"><small>01</small>About</a>
+      <a href="#skills"><small>02</small>Skills</a>
+      <a href="#experience"><small>03</small>Experience</a>
+      <a href="#projects"><small>04</small>Projects</a>
+      <a href="#certifications"><small>05</small>Credentials</a>
+      <a href="#publications"><small>06</small>Publications</a>
+      <a href="#achievements"><small>07</small>Honors</a>
+      <a href="#services"><small>08</small>Services</a>
+      <a href="#contact"><small>09</small>Contact</a>
+    </nav>
+  </div>
+
+  <main id="smooth">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="eyebrow hero-anim"><span class="pulse-dot"></span> Open to Internships &amp; Entry-level Opportunities</div>
+          <h1 class="hero-title">
+            <span class="line"><span class="line-in">Hi, I'm</span></span>
+            <span class="line"><span class="line-in grad-text">Badduluri</span></span>
+            <span class="line"><span class="line-in grad-text">Nithin Kumar</span></span>
+          </h1>
+          <div class="hero-role hero-anim">I am a <span class="typer" id="typer"></span><span class="caret"></span></div>
+          <p class="hero-desc hero-anim">Transforming ideas into scalable web applications and intelligent AI solutions. Focused on building efficient, modern, and user-centric digital experiences.</p>
+          <div class="hero-cta hero-anim">
+            <a href="#projects" class="btn btn-primary" data-magnetic><span>View My Work</span> <i data-icon="arrow"></i></a>
+            <a href="assets/docs/resume.pdf" class="btn btn-ghost" download="Nithin_Resume.pdf" data-magnetic><span>Resume</span> <i data-icon="download"></i></a>
+          </div>
+          <div class="hero-socials hero-anim" id="heroSocials"></div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hud">
+            <svg class="hud-ring r1" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>
+            <svg class="hud-ring r2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>
+            <span class="hud-label l1 mono">SYS.ONLINE <b>●</b></span>
+            <span class="hud-label l2 mono">AI · WEB · IoT</span>
+            <span class="hud-label l3 mono">LAT 13.20° N</span>
+          </div>
+          <div class="float-chip c1" data-depth="1.4"><i data-icon="code"></i>Java · Spring</div>
+          <div class="float-chip c2" data-depth="0.8"><i data-icon="cpu"></i>TensorFlow</div>
+          <div class="float-chip c3" data-depth="1.8"><i data-icon="globe"></i>React · Node</div>
+          <div class="float-chip c4" data-depth="1.1"><i data-icon="eye"></i>OpenCV</div>
+        </div>
+      </div>
+
+      <div class="container hero-stats hero-anim" id="heroStats"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">01 — About Me</span>
+          <h2 class="sec-title" data-split>Developing with <em>purpose</em> &amp; <em>passion</em>.</h2>
+          <p class="sec-sub reveal">A glimpse into my academic background and professional goals.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual">
+            <div class="holo-card" data-tilt>
+              <div class="holo-border"></div>
+              <div class="holo-img">
+                <img src="assets/img/profile.webp" alt="Badduluri Nithin Kumar" loading="lazy" />
+                <span class="holo-scan"></span>
+                <span class="holo-shine"></span>
+              </div>
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <div class="holo-meta">
+                <div>
+                  <div class="holo-name">Badduluri Nithin Kumar</div>
+                  <div class="mono holo-id">B.Tech · AI &amp; Data Science</div>
+                </div>
+                <span class="status-pill"><span class="pulse-dot"></span>Available</span>
+              </div>
+              <div class="holo-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+
+          <div class="about-text">
+            <p class="lead reveal">Thanks for showing interest in knowing me! I am an aspiring <strong>Full Stack Developer</strong> driven by the challenge of solving real-world problems through code.</p>
+            <p class="reveal">My journey involves more than just writing code; it's about creating <strong>secure, scalable, and intelligent systems</strong>. I have a strong foundation in <strong>Java and Python</strong>, and I constantly push my boundaries by exploring <strong>Artificial Intelligence</strong> and <strong>IoT development</strong>.</p>
+            <p class="reveal">I am passionate about writing clean, efficient code and collaborating on innovative projects. Currently, I am looking for opportunities to apply my skills in a professional environment.</p>
+
+            <h3 class="mini-title reveal"><i data-icon="grad"></i> Educational Details</h3>
+            <div class="edu-list" id="eduList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container skills-grid">
+        <div>
+          <div class="sec-head left">
+            <span class="sec-index mono">02 — Technical Expertise</span>
+            <h2 class="sec-title" data-split>My <em>tech</em> universe.</h2>
+            <p class="sec-sub reveal">A comprehensive view of my technical stack and specialized tools. Drag or hover the sphere to spin it.</p>
+          </div>
+          <div class="skill-groups" id="skillGroups"></div>
+        </div>
+        <div class="sphere-wrap reveal">
+          <div class="sphere" id="sphere" role="list" aria-label="Skills"></div>
+          <div class="sphere-core" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="marquee-band" aria-hidden="true"><div class="marquee-track" id="skillMarquee"></div></div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">03 — Professional Experience</span>
+          <h2 class="sec-title" data-split>Internships &amp; <em>industry</em> training.</h2>
+          <p class="sec-sub reveal">Real-world applications and industry training programs.</p>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline-line"><span id="timelineFill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="projects-pin">
+        <div class="container">
+          <div class="sec-head left proj-head">
+            <span class="sec-index mono">04 — Featured Projects</span>
+            <h2 class="sec-title" data-split>Things I've <em>built</em>.</h2>
+            <p class="sec-sub reveal">A showcase of my recent work in Web Dev, AI, and IoT.</p>
+          </div>
+        </div>
+        <div class="proj-viewport">
+          <div class="proj-track" id="projTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">05 — Certifications</span>
+          <h2 class="sec-title" data-split><span class="counter-inline" data-count="21">21</span> verified <em>credentials</em>.</h2>
+          <p class="sec-sub reveal">Verified credentials validating my technical expertise. Hover to pause · click to view.</p>
+        </div>
+      </div>
+      <div class="cert-stage reveal">
+        <div class="cert-plane">
+          <div class="cert-row" id="certRow1"></div>
+          <div class="cert-row reverse" id="certRow2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">06 — Publications</span>
+          <h2 class="sec-title" data-split>Scholarly <em>contributions</em>.</h2>
+          <p class="sec-sub reveal">Research in AI, data-driven systems and sustainable technology.</p>
+        </div>
+        <div class="pub-grid" id="pubGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">07 — Achievements &amp; Honors</span>
+          <h2 class="sec-title" data-split>Milestones &amp; <em>awards</em>.</h2>
+          <p class="sec-sub reveal">Milestones, awards, and competitive highlights. Hover or tap a card to flip it.</p>
+        </div>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">08 — Services</span>
+          <h2 class="sec-title" data-split>What I can <em>build</em> for you.</h2>
+          <p class="sec-sub reveal">Delivering high-impact solutions across multiple technology domains.</p>
+        </div>
+        <div class="svc-grid" id="svcGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ RESUME ============ -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="resume-panel reveal" data-tilt data-tilt-max="4">
+          <div class="resume-glow" aria-hidden="true"></div>
+          <div class="resume-cube-wrap" aria-hidden="true">
+            <div class="cube">
+              <div class="face f1"><i data-icon="code"></i><span>Java</span></div>
+              <div class="face f2"><i data-icon="cpu"></i><span>AI / ML</span></div>
+              <div class="face f3"><i data-icon="globe"></i><span>MERN</span></div>
+              <div class="face f4"><i data-icon="zap"></i><span>IoT</span></div>
+              <div class="face f5"><i data-icon="database"></i><span>Data</span></div>
+              <div class="face f6"><i data-icon="cloud"></i><span>Cloud</span></div>
+            </div>
+          </div>
+          <div class="resume-body">
+            <span class="status-pill"><span class="pulse-dot"></span>Ready to Hire</span>
+            <span class="sec-index mono">09 — My Resume</span>
+            <h2 class="resume-name">Badduluri <span class="grad-text">Nithin Kumar</span></h2>
+            <p>Passionate <strong>Fullstack Java Developer</strong> &amp; <strong>AI Enthusiast</strong>. I build scalable, secure web applications and integrate intelligent systems.</p>
+            <div class="resume-badges">
+              <div class="rb"><i data-icon="layers"></i><div><b>Full Stack</b><span>Java &amp; MERN Stack</span></div></div>
+              <div class="rb"><i data-icon="cpu"></i><div><b>AI Integrated</b><span>ML &amp; GenAI</span></div></div>
+              <div class="rb"><i data-icon="zap"></i><div><b>IoT Ready</b><span>Smart Systems</span></div></div>
+            </div>
+            <div class="resume-cta">
+              <a href="assets/docs/resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><i data-icon="eye"></i> <span>Preview CV</span></a>
+              <a href="assets/docs/resume.pdf" download="Nithin_Resume.pdf" class="btn btn-primary" data-magnetic><i data-icon="download"></i> <span>Download</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index mono">10 — Contact</span>
+          <h2 class="sec-title" data-split>Let's <em>connect</em>.</h2>
+          <p class="sec-sub reveal">Have a project in mind? I'm just a message away.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-hello glass reveal">
+              <img src="assets/img/profile2.webp" alt="Nithin" loading="lazy" />
+              <div>
+                <b>Hi, I'm Nithin! 👋</b>
+                <span class="status-pill sm"><span class="pulse-dot"></span>Open to Work</span>
+              </div>
+            </div>
+            <div id="contactCards"></div>
+            <div class="contact-socials glass reveal">
+              <span class="mono">Follow my journey</span>
+              <div class="socials" id="contactSocials"></div>
+            </div>
+          </div>
+
+          <form class="contact-form glass reveal" id="contactForm" novalidate>
+            <div class="form-head">
+              <h3>Send a Message</h3>
+              <p>I usually respond within 24 hours.</p>
+            </div>
+            <div class="field">
+              <input type="text" id="fName" name="name" required placeholder=" " autocomplete="name" />
+              <label for="fName">Your Name</label>
+              <span class="field-line"></span>
+            </div>
+            <div class="field">
+              <input type="email" id="fEmail" name="email" required placeholder=" " autocomplete="email" />
+              <label for="fEmail">Your Email</label>
+              <span class="field-line"></span>
+              <span class="field-err" id="emailErr">Please enter a valid email address.</span>
+            </div>
+            <div class="field">
+              <textarea id="fMsg" name="message" rows="5" required placeholder=" "></textarea>
+              <label for="fMsg">Tell me about your project…</label>
+              <span class="field-line"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-magnetic><span>Send Message</span> <i data-icon="send"></i></button>
+            <p class="form-note mono" id="formNote">Opens your email app with the message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer-marquee" aria-hidden="true">
+        <div class="fm-track"><span>LET'S BUILD THE FUTURE ✦ </span><span>LET'S BUILD THE FUTURE ✦ </span><span>LET'S BUILD THE FUTURE ✦ </span><span>LET'S BUILD THE FUTURE ✦ </span></div>
+      </div>
+      <div class="container footer-row">
+        <p>© 2026 Badduluri Nithin Kumar. All rights reserved.</p>
+        <a href="#home" class="to-top" data-magnetic aria-label="Back to top"><i data-icon="up"></i></a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============ CHATBOT ============ -->
+  <button class="chat-fab" id="chatFab" aria-label="Chat with Nithya, Nithin's assistant" aria-expanded="false">
+    <i data-icon="chat"></i><span class="chat-ping"></span>
+  </button>
+  <div class="chat-panel glass" id="chatPanel" role="dialog" aria-label="Chat with Nithya" aria-hidden="true">
+    <div class="chat-head">
+      <div class="chat-avatar">N</div>
+      <div><b>Nithya</b><span class="mono">Nithin's AI assistant · online</span></div>
+      <button class="chat-close" id="chatClose" aria-label="Close chat"><i data-icon="x"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="chatText" placeholder="Ask about skills, projects…" autocomplete="off" aria-label="Message" />
+      <button type="submit" aria-label="Send"><i data-icon="send"></i></button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/scene.js"></script>
+</body>
+</html>
